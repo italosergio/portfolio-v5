@@ -260,7 +260,7 @@ function CardProjeto({ p, aoAbrir }: { p: Projeto; aoAbrir: (evento: React.Mouse
         aria-label={`Conhecer o projeto ${p.nome}`}
       />
       <div className="card-imagem">
-        <img src={p.imagem} alt={p.nome} loading="lazy" />
+        <img src={p.imagem} alt={p.nome} loading="lazy" decoding="async" />
       </div>
       <div className="card-corpo">
         <div className="card-meta">
@@ -314,10 +314,6 @@ function Cabecalho({
     <header className={`header ${rolou ? 'rolou' : ''}`}>
       <a className="brand" href={paginaProjetos ? '/' : '#topo'} aria-label="Ítalo Sérgio — início">
         <img className="brand-logo" src="/images/logo-is-dev-simbolo.webp" alt="" />
-        <span className="brand-texto">
-          Ítalo Sérgio
-          <small>Full Stack Developer</small>
-        </span>
       </a>
       <nav className="nav" aria-label="Principal">
         {linksMenu.map(([href, rotulo, id]) => (
@@ -376,7 +372,32 @@ function Cabecalho({
 function Rodape() {
   return (
     <>
-      <Rodape />
+      <footer className="footer">
+        <div className="wrap footer-base">
+          <span>
+            <strong>Ítalo Sérgio</strong> · Desenvolvedor Full Stack · Portfólio v5
+          </span>
+          <span className="footer-links">
+            <a href="https://v2.italosergio.com.br" target="_blank" rel="noreferrer">v2</a>
+            <a href="https://v3.italosergio.com.br" target="_blank" rel="noreferrer">v3</a>
+            <a href="https://v4.italosergio.com.br" target="_blank" rel="noreferrer">v4</a>
+            <a href={contato.github} target="_blank" rel="noreferrer">GitHub</a>
+            <a href={contato.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+          </span>
+        </div>
+      </footer>
+
+      <a
+        className="float-whats"
+        href={contato.whatsapp}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={`Falar com Ítalo no WhatsApp ${contato.whatsappNumero}`}
+      >
+        <svg viewBox="0 0 32 32" width="30" height="30" fill="currentColor" aria-hidden="true">
+          <path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4.6 27l5.6-1.4c1.7 1 3.7 1.5 5.8 1.5 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.7c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-3.9 1 1-3.8-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.8C5.4 9.4 10.2 4.7 16 4.7S26.6 9.4 26.6 15 21.8 24.7 16 24.7zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.2 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z" />
+        </svg>
+      </a>
     </>
   );
 }
@@ -962,7 +983,7 @@ function PaginaProjetos() {
   const [filtro, setFiltro] = useState<Filtro>('todos');
   const [data, setData] = useState('todas');
   const [selecionado, setSelecionado] = useState<Projeto | null>(null);
-  const [quantidade, setQuantidade] = useState(12);
+  const [quantidade, setQuantidade] = useState(6);
   const ultimoFocoRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -970,7 +991,7 @@ function PaginaProjetos() {
   }, []);
 
   useEffect(() => {
-    setQuantidade(12);
+    setQuantidade(6);
   }, [busca, filtro, data]);
 
   const datas = Array.from(
@@ -1110,7 +1131,7 @@ function PaginaProjetos() {
               <button
                 type="button"
                 className="btn btn-contorno btn-grande"
-                onClick={() => setQuantidade((atual) => atual + 12)}
+                onClick={() => setQuantidade((atual) => atual + 6)}
               >
                 Mostrar mais projetos ({resultados.length - quantidade} restantes) ↓
               </button>
