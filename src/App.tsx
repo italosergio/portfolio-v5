@@ -724,25 +724,28 @@ function PaginaInicial() {
 
             <Reveal>
               <div className="ia-secao">
-                <p className="eyebrow ia-eyebrow">Sistemas de inteligência artificial</p>
-                <h3>
-                  {totalSistemasIA} sistemas de IA para o seu negócio
-                  <span className="ia-destaque"> crescer com estrutura</span>
-                </h3>
+                <div className="ia-topo">
+                  <div>
+                    <p className="eyebrow ia-eyebrow">Sistemas de inteligência artificial</p>
+                    <h3>
+                      {totalSistemasIA} sistemas de IA para o seu negócio
+                      <span className="ia-destaque"> crescer com estrutura</span>
+                    </h3>
+                  </div>
+                  <a className="btn btn-primario" href={contato.whatsapp} target="_blank" rel="noreferrer">
+                    Conversar sobre meu negócio
+                  </a>
+                </div>
                 <div className="ia-textos">
                   <p>
                     Negócio moderno não cresce só com mais esforço — cresce com estrutura.
-                    Enquanto a equipe está ocupada, alguém está chamando no WhatsApp, um lead
-                    está esfriando sem follow-up e uma cobrança está vencendo sem ninguém
-                    lembrar. Sistemas de IA assumem exatamente essas tarefas de rotina:
-                    repetitivas, urgentes e fáceis de esquecer.
+                    Sistemas de IA assumem a rotina repetitiva e urgente: o WhatsApp fora do
+                    horário, o follow-up esquecido, a cobrança vencendo sem ninguém lembrar.
                   </p>
                   <p>
-                    É assim que um negócio pequeno escala sem inchar: atende mais clientes com
-                    a mesma equipe, responde em segundos a qualquer hora, não perde venda por
-                    demora nem por esquecimento — e passa a enxergar a própria operação em
-                    dados, não em achismo. A tecnologia trabalha na rotina; você e sua equipe
-                    trabalham no crescimento.
+                    É assim que um negócio pequeno escala sem inchar: atende mais com a mesma
+                    equipe, responde em segundos a qualquer hora e enxerga a operação em dados,
+                    não em achismo. A tecnologia trabalha na rotina; você, no crescimento.
                   </p>
                 </div>
 
@@ -772,7 +775,6 @@ function PaginaInicial() {
                         {categoria.titulo}
                         <span>{categoria.sistemas.length} sistemas</span>
                       </h4>
-                      <p>{categoria.descricao}</p>
                       <ul>
                         {categoria.sistemas.map((sistema) => (
                           <li key={sistema.nome}>{sistema.nome}</li>
@@ -780,16 +782,6 @@ function PaginaInicial() {
                       </ul>
                     </article>
                   ))}
-                </div>
-
-                <div className="ia-cta">
-                  <p>
-                    Não sabe por onde começar? A gente olha para a sua operação e identifica
-                    onde a IA devolve tempo e dinheiro primeiro — sem compromisso.
-                  </p>
-                  <a className="btn btn-primario btn-grande" href={contato.whatsapp} target="_blank" rel="noreferrer">
-                    Conversar sobre meu negócio
-                  </a>
                 </div>
               </div>
             </Reveal>

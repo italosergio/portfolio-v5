@@ -900,3 +900,82 @@ section[id] { scroll-margin-top: 96px; }
   .stack-linha { grid-template-columns: 1fr; gap: 14px; padding: 28px 4px; }
   .stack-item { white-space: normal; }
 }
+
+/* seção de IA compacta: alvo de no máximo ~70% da altura da tela */
+.ia-secao { margin-top: 40px; padding: 34px 40px 30px; }
+.ia-topo {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 28px; flex-wrap: wrap;
+}
+.ia-topo .btn { flex: none; margin-top: 6px; }
+.ia-secao h3 { font-size: clamp(1.7rem, 3vw, 2.35rem); margin: 10px 0 0; max-width: 760px; }
+.ia-textos { gap: 24px; margin-top: 18px; }
+.ia-textos p { font-size: 0.98rem; line-height: 1.6; }
+.ia-beneficios { gap: 12px; margin-top: 22px; }
+.ia-beneficios > div { padding: 14px 16px; border-radius: 14px; }
+.ia-beneficios strong { font-size: 0.98rem; margin-bottom: 4px; }
+.ia-beneficios span { font-size: 0.86rem; line-height: 1.45; }
+.ia-categorias { grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+.ia-categoria { padding: 16px 18px; border-radius: 14px; }
+.ia-categoria h4 { font-size: 1.02rem; margin-bottom: 12px; }
+.ia-categoria h4 span { font-size: 0.68rem; }
+.ia-categoria ul { gap: 5px; }
+.ia-categoria li { padding-left: 18px; font-size: 0.84rem; font-weight: 600; line-height: 1.4; }
+@media (max-width: 1100px) {
+  .ia-categorias { grid-template-columns: 1fr 1fr; }
+  .ia-beneficios { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 700px) {
+  .ia-secao { padding: 28px 22px 24px; }
+  .ia-textos { grid-template-columns: 1fr; }
+  .ia-categorias, .ia-beneficios { grid-template-columns: 1fr; }
+  .ia-topo .btn { width: 100%; }
+}
+
+/* IA em duas colunas: texto/benefícios à esquerda, catálogo à direita */
+.ia-grade {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 36px;
+  align-items: start;
+}
+.ia-topo { flex-direction: column; gap: 18px; }
+.ia-topo .btn { margin-top: 0; }
+.ia-textos { grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }
+.ia-beneficios { grid-template-columns: 1fr 1fr; margin-top: 20px; }
+.ia-categorias { grid-template-columns: 1fr 1fr; margin-top: 0; }
+@media (max-width: 980px) {
+  .ia-grade { grid-template-columns: 1fr; gap: 24px; }
+}
+
+/* IA compacta v2: topo enxuto, benefícios em faixa, catálogo em 4 colunas */
+.ia-secao { padding: 30px 36px 26px; }
+.ia-topo { flex-direction: row; align-items: flex-start; }
+.ia-secao h3 { font-size: clamp(1.6rem, 2.7vw, 2.15rem); }
+.ia-textos { grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 14px; }
+.ia-textos p { font-size: 0.94rem; line-height: 1.55; }
+.ia-beneficios { grid-template-columns: repeat(4, 1fr); margin-top: 18px; }
+.ia-beneficios > div { padding: 12px 14px; }
+.ia-beneficios strong { font-size: 0.92rem; }
+.ia-beneficios span { font-size: 0.8rem; }
+.ia-categorias { grid-template-columns: repeat(4, 1fr); margin-top: 12px; }
+.ia-categoria { padding: 14px 16px; }
+.ia-categoria h4 { font-size: 0.95rem; margin-bottom: 10px; }
+.ia-categoria li { font-size: 0.8rem; line-height: 1.38; }
+@media (max-width: 1100px) {
+  .ia-categorias { grid-template-columns: 1fr 1fr; }
+  .ia-beneficios { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 700px) {
+  .ia-textos { grid-template-columns: 1fr; }
+  .ia-categorias, .ia-beneficios { grid-template-columns: 1fr; }
+}
+
+/* IA compacta v3: título e botão na mesma linha */
+.ia-topo { display: grid; grid-template-columns: 1fr auto; align-items: start; }
+.ia-secao h3 { max-width: none; }
+.ia-beneficios > div { padding: 10px 14px; }
+.ia-categoria h4 { flex-direction: column; align-items: flex-start; gap: 2px; }
+@media (max-width: 700px) {
+  .ia-topo { grid-template-columns: 1fr; }
+}
