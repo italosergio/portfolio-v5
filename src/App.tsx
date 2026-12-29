@@ -277,10 +277,10 @@ function SecaoProjetos() {
           <h2>
             {totalProjetos} projetos publicados,
             <br />
-            <span className="destaque">um atrás do outro.</span>
+            <span className="destaque">todos no ar, com código público.</span>
           </h2>
           <p className="lead">
-            Empresas reais e conceitos fictícios, todos no ar e com código público. Clique num
+            Empresas reais e conceitos fictícios, cada um com identidade própria. Clique num
             projeto para conhecer a ideia, a construção e o intuito antes de visitar o site.
           </p>
         </Reveal>
