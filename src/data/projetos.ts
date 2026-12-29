@@ -463,4 +463,15 @@ export const projetos: Projeto[] = [
     imagem: '/images/capa-jacy-navegantes-hero.webp',
     tags: ['Loja', 'Catálogo artesanal'],
   },
+  {
+    nome: 'Sol Poente Turismo',
+    categoria: 'cliente',
+    rotulo: 'Prospecção · agência real',
+    lancamento: '29/12/2026',
+    descricao: 'Site-prévia para guia e agência de passeios em Barreirinhas, com logo e paleta reais da marca, experiências nos Lençóis, galeria e consulta direta pelo WhatsApp da empresa, com valor sob consulta.',
+    url: 'https://sol-poente-turismo.vercel.app',
+    github: 'https://github.com/italosergio/sol-poente-turismo',
+    imagem: '/images/capa-sol-poente-turismo-hero.webp',
+    tags: ['Passeios', 'Guia local'],
+  },
 ];

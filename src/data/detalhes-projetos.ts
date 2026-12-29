@@ -399,4 +399,14 @@ export const detalhesProjetos: Record<string, DetalhesProjeto> = {
     intuito:
       'Site-prévia de prospecção para uma loja real sem site próprio: dar à artesã um endereço compartilhável onde o catálogo se apresenta inteiro, a cliente escolhe a peça e a conversa de encomenda já começa no WhatsApp — sem depender de rolar o feed atrás de uma foto antiga.',
   },
+  'Sol Poente Turismo': {
+    resumo:
+      'Guia e agência de passeios em Barreirinhas com um nome que já é promessa: o sol se pondo sobre as lagoas dos Lençóis. A marca tinha logo, cores próprias e um Instagram parado — mas quem procurava a Sol Poente no Google não encontrava site nenhum. O site nasce para transformar esse nome perfeito em endereço encontrável.',
+    construcao:
+      'Layout editorial boutique, com hero de pôr do sol em tela cheia, manifesto curto, experiências apresentadas sem preço inventado — dunas e lagoas, Rio Preguiças e o fim de tarde que dá nome à marca —, galeria com lightbox e formulário que cai direto no WhatsApp real da empresa com a mensagem já montada. Valor sob consulta, como passeio guiado pede.',
+    tipografia:
+      'Fraunces nos títulos, serifada editorial com itálico no destaque da hero, combinada à Archivo limpa nos textos e botões. A paleta vem da logo real da marca: laranja pôr-do-sol, vermelho escuro e amarelo-sol sobre creme.',
+    intuito:
+      'Site-prévia de prospecção para uma empresa real sem site próprio: mostrar, com o produto pronto na mão, como um endereço compartilhável e encontrável no Google transforma o nome da marca em conversa de reserva no WhatsApp.',
+  },
 };
