@@ -113,13 +113,12 @@ section[id] { scroll-margin-top: 96px; }
   padding-bottom: 10px;
 }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--tinta); }
-.brand-marca {
-  width: 44px; height: 44px;
-  display: flex; align-items: center; justify-content: center;
-  background: var(--tinta); color: var(--lima);
-  font-family: "Space Grotesk", sans-serif;
-  font-weight: 700; font-size: 1.05rem;
+.brand-logo {
+  width: 58px; height: 44px;
+  object-fit: contain;
+  background: var(--tinta);
   border-radius: 12px;
+  padding: 6px 8px;
 }
 .brand-texto { display: flex; flex-direction: column; font-weight: 800; line-height: 1.15; }
 .brand-texto small { font-weight: 500; color: var(--suave); font-size: 0.8rem; }

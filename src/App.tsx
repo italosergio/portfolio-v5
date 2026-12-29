@@ -353,7 +353,7 @@ export default function App() {
     <>
       <header className={`header ${rolou ? 'rolou' : ''}`}>
         <a className="brand" href="#topo" aria-label="Ítalo Sérgio — início">
-          <span className="brand-marca">IS</span>
+          <img className="brand-logo" src="/images/logo-is-dev-simbolo.webp" alt="" />
           <span className="brand-texto">
             Ítalo Sérgio
             <small>Full Stack Developer</small>
