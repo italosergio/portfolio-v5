@@ -89,7 +89,7 @@ const agora = [
     titulo: 'Sites para negócios locais',
     texto:
       'Sites completos para pousadas, agências, restaurantes, lojas e serviços — com identidade real da marca, fotos, catálogo e reserva ou pedido direto pelo WhatsApp. Um projeto novo publicado atrás do outro.',
-    link: '#projetos',
+    link: '/projetos',
     linkTexto: 'Ver os projetos',
   },
   {
@@ -152,19 +152,51 @@ const areas = [
   },
 ];
 
-const stack = [
+const stack: Array<{ grupo: string; itens: Array<[string, 1 | 2 | 3]> }> = [
   {
     grupo: 'Front-end',
-    itens: ['React', 'TypeScript', 'Vite', 'JavaScript', 'HTML5', 'CSS moderno', 'Motion e microinterações'],
+    itens: [
+      ['React', 3],
+      ['TypeScript', 3],
+      ['Vite', 2],
+      ['JavaScript', 2],
+      ['HTML5', 1],
+      ['CSS moderno', 2],
+      ['Motion e microinterações', 1],
+    ],
   },
   {
     grupo: 'Back-end e dados',
-    itens: ['Node.js', 'Firebase', 'APIs', 'Autenticação', 'Dados em tempo real'],
+    itens: [
+      ['Node.js', 3],
+      ['Firebase', 2],
+      ['APIs', 2],
+      ['Autenticação', 1],
+      ['Dados em tempo real', 2],
+    ],
   },
   {
     grupo: 'Produto e entrega',
-    itens: ['Git e GitHub', 'Vercel', 'Design de interface', 'SEO técnico', 'Acessibilidade', 'Performance'],
+    itens: [
+      ['Git e GitHub', 2],
+      ['Vercel', 2],
+      ['Design de interface', 3],
+      ['SEO técnico', 1],
+      ['Acessibilidade', 1],
+      ['Performance', 2],
+    ],
   },
+];
+
+const resultadosServicos = [
+  'Reserva direta no WhatsApp',
+  'Produto que evolui com o negócio',
+  'Link profissional para compartilhar',
+  'Operação sem retrabalho',
+  'Instagram ativo e confiável',
+  'Você atualiza sem programador',
+  'Atendimento mesmo fora do horário',
+  'Cliente novo direto no WhatsApp',
 ];
 
 const versoes = [
@@ -249,6 +281,106 @@ function CardProjeto({ p, aoAbrir }: { p: Projeto; aoAbrir: (evento: React.Mouse
   );
 }
 
+
+/* ---------- cabeçalho com seção ativa ---------- */
+function Cabecalho({
+  secaoAtiva,
+  paginaProjetos = false,
+}: {
+  secaoAtiva: string;
+  paginaProjetos?: boolean;
+}) {
+  const [menuAberto, setMenuAberto] = useState(false);
+  const [rolou, setRolou] = useState(false);
+
+  useEffect(() => {
+    const aoRolar = () => setRolou(window.scrollY > 24);
+    aoRolar();
+    window.addEventListener('scroll', aoRolar, { passive: true });
+    return () => window.removeEventListener('scroll', aoRolar);
+  }, []);
+
+  const prefixo = paginaProjetos ? '/' : '';
+  const linksMenu: Array<[string, string, string]> = [
+    [`${prefixo}#agora`, 'Agora', 'agora'],
+    [`${prefixo}#areas`, 'Áreas', 'areas'],
+    ['/projetos', 'Projetos', 'projetos'],
+    [`${prefixo}#stack`, 'Stack', 'stack'],
+    [`${prefixo}#servicos`, 'Serviços', 'servicos'],
+    [`${prefixo}#sobre`, 'Sobre', 'sobre'],
+  ];
+
+  return (
+    <header className={`header ${rolou ? 'rolou' : ''}`}>
+      <a className="brand" href={paginaProjetos ? '/' : '#topo'} aria-label="Ítalo Sérgio — início">
+        <img className="brand-logo" src="/images/logo-is-dev-simbolo.webp" alt="" />
+        <span className="brand-texto">
+          Ítalo Sérgio
+          <small>Full Stack Developer</small>
+        </span>
+      </a>
+      <nav className="nav" aria-label="Principal">
+        {linksMenu.map(([href, rotulo, id]) => (
+          <a
+            key={id}
+            href={href}
+            className={secaoAtiva === id ? 'ativo' : ''}
+            aria-current={secaoAtiva === id ? 'true' : undefined}
+          >
+            {rotulo}
+          </a>
+        ))}
+        <a className="btn btn-primario btn-header" href={contato.whatsapp} target="_blank" rel="noreferrer">
+          Vamos conversar
+        </a>
+      </nav>
+      <button
+        type="button"
+        className="menu-botao"
+        aria-expanded={menuAberto}
+        aria-label={menuAberto ? 'Fechar menu' : 'Abrir menu'}
+        onClick={() => setMenuAberto((aberto) => !aberto)}
+      >
+        <span />
+        <span />
+        <span />
+      </button>
+      {menuAberto && (
+        <nav className="menu-mobile" aria-label="Menu">
+          {linksMenu.map(([href, rotulo, id]) => (
+            <a
+              key={id}
+              href={href}
+              className={secaoAtiva === id ? 'ativo' : ''}
+              aria-current={secaoAtiva === id ? 'true' : undefined}
+              onClick={() => setMenuAberto(false)}
+            >
+              {rotulo}
+            </a>
+          ))}
+          <a
+            className="btn btn-primario"
+            href={contato.whatsapp}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => setMenuAberto(false)}
+          >
+            Vamos conversar no WhatsApp
+          </a>
+        </nav>
+      )}
+    </header>
+  );
+}
+
+function Rodape() {
+  return (
+    <>
+      <Rodape />
+    </>
+  );
+}
+
 function SecaoProjetos() {
   const [filtro, setFiltro] = useState<Filtro>('todos');
   const [quantidade, setQuantidade] = useState(9);
@@ -314,6 +446,12 @@ function SecaoProjetos() {
           ))}
         </div>
 
+        <div className="ver-mais">
+          <a className="btn btn-primario btn-grande" href="/projetos">
+            Abrir página de projetos com busca →
+          </a>
+        </div>
+
         {filtrados.length > quantidade && (
           <div className="ver-mais">
             <button
@@ -333,76 +471,29 @@ function SecaoProjetos() {
 }
 
 /* ---------- página ---------- */
-export default function App() {
-  const [menuAberto, setMenuAberto] = useState(false);
-  const [rolou, setRolou] = useState(false);
+function PaginaInicial() {
+  const [secaoAtiva, setSecaoAtiva] = useState('');
 
   useEffect(() => {
-    const aoRolar = () => setRolou(window.scrollY > 24);
-    aoRolar();
-    window.addEventListener('scroll', aoRolar, { passive: true });
-    return () => window.removeEventListener('scroll', aoRolar);
+    const ids = ['agora', 'areas', 'projetos', 'stack', 'servicos', 'trajetoria', 'sobre', 'contato'];
+    const observador = new IntersectionObserver(
+      (entradas) => {
+        for (const entrada of entradas) {
+          if (entrada.isIntersecting) setSecaoAtiva(entrada.target.id);
+        }
+      },
+      { rootMargin: '-38% 0px -55% 0px' },
+    );
+    for (const id of ids) {
+      const elemento = document.getElementById(id);
+      if (elemento) observador.observe(elemento);
+    }
+    return () => observador.disconnect();
   }, []);
-
-  const linksMenu: Array<[string, string]> = [
-    ['#agora', 'Agora'],
-    ['#areas', 'Áreas'],
-    ['#projetos', 'Projetos'],
-    ['#stack', 'Stack'],
-    ['#servicos', 'Serviços'],
-    ['#sobre', 'Sobre'],
-  ];
 
   return (
     <>
-      <header className={`header ${rolou ? 'rolou' : ''}`}>
-        <a className="brand" href="#topo" aria-label="Ítalo Sérgio — início">
-          <img className="brand-logo" src="/images/logo-is-dev-simbolo.webp" alt="" />
-          <span className="brand-texto">
-            Ítalo Sérgio
-            <small>Full Stack Developer</small>
-          </span>
-        </a>
-        <nav className="nav" aria-label="Principal">
-          {linksMenu.map(([href, rotulo]) => (
-            <a key={href} href={href}>
-              {rotulo}
-            </a>
-          ))}
-          <a className="btn btn-primario btn-header" href={contato.whatsapp} target="_blank" rel="noreferrer">
-            Vamos conversar
-          </a>
-        </nav>
-        <button
-          type="button"
-          className="menu-botao"
-          aria-expanded={menuAberto}
-          aria-label={menuAberto ? 'Fechar menu' : 'Abrir menu'}
-          onClick={() => setMenuAberto((aberto) => !aberto)}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
-        {menuAberto && (
-          <nav className="menu-mobile" aria-label="Menu">
-            {linksMenu.map(([href, rotulo]) => (
-              <a key={href} href={href} onClick={() => setMenuAberto(false)}>
-                {rotulo}
-              </a>
-            ))}
-            <a
-              className="btn btn-primario"
-              href={contato.whatsapp}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => setMenuAberto(false)}
-            >
-              Vamos conversar no WhatsApp
-            </a>
-          </nav>
-        )}
-      </header>
+      <Cabecalho secaoAtiva={secaoAtiva} />
 
       <main id="topo">
         {/* hero */}
@@ -425,7 +516,7 @@ export default function App() {
                 da interface ao banco de dados, com React, TypeScript e Node.js.
               </p>
               <div className="hero-cta">
-                <a className="btn btn-primario btn-grande" href="#projetos">
+                <a className="btn btn-primario btn-grande" href="/projetos">
                   Ver projetos ({totalProjetos})
                 </a>
                 <a className="btn btn-contorno btn-grande" href={contato.github} target="_blank" rel="noreferrer">
@@ -567,17 +658,21 @@ export default function App() {
                 Só o que os projetos publicados mostram na prática — sem lista inflada.
               </p>
             </Reveal>
-            <div className="grade-3">
+            <div className="stack-linhas">
               {stack.map((grupo, i) => (
-                <Reveal key={grupo.grupo} atraso={i * 110}>
-                  <article className="mini-card stack-card">
-                    <h3>{grupo.grupo}</h3>
-                    <ul>
-                      {grupo.itens.map((item) => (
-                        <li key={item}>{item}</li>
+                <Reveal key={grupo.grupo} atraso={i * 100}>
+                  <div className="stack-linha">
+                    <span className="stack-grupo">
+                      {String(i + 1).padStart(2, '0')} — {grupo.grupo}
+                    </span>
+                    <p className="stack-itens">
+                      {grupo.itens.map(([item, peso]) => (
+                        <span key={item} className={`stack-item peso-${peso}`}>
+                          {item}
+                        </span>
                       ))}
-                    </ul>
-                  </article>
+                    </p>
+                  </div>
                 </Reveal>
               ))}
             </div>
@@ -593,13 +688,14 @@ export default function App() {
                 O que posso <span className="destaque">construir para você</span>
               </h2>
             </Reveal>
-            <div className="grade-4">
+            <div className="servicos-mosaico">
               {servicosPrincipais.map((servico, i) => (
-                <Reveal key={servico.nome} atraso={(i % 4) * 80}>
-                  <article className="mini-card">
-                    <span className="servico-num">{String(i + 1).padStart(2, '0')}</span>
+                <Reveal key={servico.nome} atraso={(i % 4) * 70} className={`mosaico-celula celula-${i + 1}`}>
+                  <article className={`servico-bloco tema-${i % 4}`}>
+                    <span className="servico-numero">{String(i + 1).padStart(2, '0')}</span>
                     <h3>{servico.nome}</h3>
                     <p>{servico.descricao}</p>
+                    <span className="servico-resultado">→ {resultadosServicos[i]}</span>
                   </article>
                 </Reveal>
               ))}
@@ -846,4 +942,189 @@ export default function App() {
       </a>
     </>
   );
+}
+
+/* ---------- página /projetos com busca ---------- */
+const nomesMeses = [
+  'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
+  'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro',
+];
+
+function normalizar(texto: string): string {
+  return texto
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
+
+function PaginaProjetos() {
+  const [busca, setBusca] = useState('');
+  const [filtro, setFiltro] = useState<Filtro>('todos');
+  const [data, setData] = useState('todas');
+  const [selecionado, setSelecionado] = useState<Projeto | null>(null);
+  const [quantidade, setQuantidade] = useState(12);
+  const ultimoFocoRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    document.title = 'Projetos — Ítalo Sérgio';
+  }, []);
+
+  useEffect(() => {
+    setQuantidade(12);
+  }, [busca, filtro, data]);
+
+  const datas = Array.from(
+    new Set(projetos.map((p) => p.lancamento.slice(3))),
+  ).sort((a, b) => {
+    const [mesA, anoA] = a.split('/').map(Number);
+    const [mesB, anoB] = b.split('/').map(Number);
+    return anoA - anoB || mesA - mesB;
+  });
+
+  const termo = normalizar(busca.trim());
+  const resultados = projetos.filter((p) => {
+    if (filtro !== 'todos' && p.categoria !== filtro) return false;
+    if (data !== 'todas' && !p.lancamento.endsWith(data)) return false;
+    if (!termo) return true;
+    const textoBuscavel = normalizar(
+      [p.nome, p.rotulo, p.descricao, p.lancamento, ...p.tags].join(' '),
+    );
+    return termo.split(/\s+/).every((palavra) => textoBuscavel.includes(palavra));
+  });
+
+  const abrir = (p: Projeto) => (evento: React.MouseEvent) => {
+    ultimoFocoRef.current = evento.currentTarget as HTMLElement;
+    setSelecionado(p);
+  };
+  const fechar = () => {
+    setSelecionado(null);
+    requestAnimationFrame(() => ultimoFocoRef.current?.focus());
+  };
+  const limpar = () => {
+    setBusca('');
+    setFiltro('todos');
+    setData('todas');
+  };
+
+  const filtros: Array<[Filtro, string, number]> = [
+    ['todos', 'Todos', totalProjetos],
+    ['cliente', 'Empresas reais', totalClientes],
+    ['conceito', 'Conceitos', totalConceitos],
+  ];
+
+  return (
+    <>
+      <Cabecalho secaoAtiva="projetos" paginaProjetos />
+      <main className="pagina-projetos">
+        <div className="wrap">
+          <a className="link-seta voltar" href="/">
+            ← Voltar para a página inicial
+          </a>
+          <p className="eyebrow">Projetos</p>
+          <h1>
+            {totalProjetos} projetos publicados,
+            <br />
+            <span className="destaque">todos no ar, com código público.</span>
+          </h1>
+          <p className="lead">
+            Busque por nome, tipo de negócio ou data de lançamento. Clique num projeto para
+            conhecer a ideia, a construção e o intuito antes de visitar o site.
+          </p>
+
+          <div className="busca-projetos">
+            <label className="busca-campo">
+              <span>Buscar</span>
+              <input
+                type="search"
+                value={busca}
+                onChange={(evento) => setBusca(evento.target.value)}
+                placeholder="Nome, tipo ou data — ex.: pousada, transfers, 28/12/2026"
+                aria-label="Buscar projeto por nome, tipo ou data"
+              />
+            </label>
+            <label className="busca-campo busca-data">
+              <span>Data de lançamento</span>
+              <select
+                value={data}
+                onChange={(evento) => setData(evento.target.value)}
+                aria-label="Filtrar por data de lançamento"
+              >
+                <option value="todas">Todas as datas</option>
+                {datas.map((mesAno) => {
+                  const [mes, ano] = mesAno.split('/').map(Number);
+                  return (
+                    <option key={mesAno} value={mesAno}>
+                      {nomesMeses[mes - 1]} de {ano}
+                    </option>
+                  );
+                })}
+              </select>
+            </label>
+          </div>
+
+          <div className="filtros" role="group" aria-label="Filtrar por tipo de projeto">
+            {filtros.map(([id, rotulo, total]) => (
+              <button
+                key={id}
+                type="button"
+                className={filtro === id ? 'filtro ativo' : 'filtro'}
+                aria-pressed={filtro === id}
+                onClick={() => setFiltro(id)}
+              >
+                {rotulo} <span>{total}</span>
+              </button>
+            ))}
+            {(busca || filtro !== 'todos' || data !== 'todas') && (
+              <button type="button" className="filtro limpar" onClick={limpar}>
+                Limpar busca ×
+              </button>
+            )}
+          </div>
+
+          <p className="resultado-busca" aria-live="polite">
+            {resultados.length === totalProjetos
+              ? `Mostrando todos os ${totalProjetos} projetos.`
+              : `${resultados.length} ${resultados.length === 1 ? 'projeto encontrado' : 'projetos encontrados'} de ${totalProjetos}.`}
+          </p>
+
+          {resultados.length > 0 ? (
+            <div className="cards">
+              {resultados.slice(0, quantidade).map((p, i) => (
+                <Reveal key={p.nome} atraso={(i % 3) * 70}>
+                  <CardProjeto p={p} aoAbrir={abrir(p)} />
+                </Reveal>
+              ))}
+            </div>
+          ) : (
+            <div className="sem-resultados">
+              <h2>Nenhum projeto com essa busca</h2>
+              <p>Tente outro nome, um tipo de negócio ou limpe os filtros para ver todos.</p>
+              <button type="button" className="btn btn-primario btn-grande" onClick={limpar}>
+                Ver todos os projetos
+              </button>
+            </div>
+          )}
+
+          {resultados.length > quantidade && (
+            <div className="ver-mais">
+              <button
+                type="button"
+                className="btn btn-contorno btn-grande"
+                onClick={() => setQuantidade((atual) => atual + 12)}
+              >
+                Mostrar mais projetos ({resultados.length - quantidade} restantes) ↓
+              </button>
+            </div>
+          )}
+        </div>
+      </main>
+      <Rodape />
+      {selecionado && <ModalProjeto projeto={selecionado} aoFechar={fechar} />}
+    </>
+  );
+}
+
+export default function App() {
+  const rota = window.location.pathname.replace(/\/+$/, '') || '/';
+  return rota === '/projetos' ? <PaginaProjetos /> : <PaginaInicial />;
 }
