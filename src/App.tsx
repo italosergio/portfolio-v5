@@ -180,12 +180,12 @@ const versoes = [
   },
   {
     nome: 'v4 · Turismo',
-    texto: 'Tecnologia para turismo, com o EloTuri em destaque. É a versão do domínio principal hoje.',
+    texto: 'Tecnologia para turismo, com o EloTuri em destaque.',
     url: 'https://v4.italosergio.com.br',
   },
   {
     nome: 'v5 · Geral',
-    texto: 'Esta versão: a visão completa — experiência em várias áreas e o que estou construindo agora.',
+    texto: 'A versão atual, no domínio principal: a visão completa — experiência em várias áreas e o que estou construindo agora.',
     url: '#topo',
     atual: true,
   },
