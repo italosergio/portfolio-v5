@@ -170,22 +170,26 @@ const stack = [
 const versoes = [
   {
     nome: 'v2 · Full Stack',
-    texto: 'O portfólio clássico de desenvolvedor full stack.',
+    fase: 'O começo',
+    texto: 'Meu primeiro portfólio. Ainda sem projetos conhecidos para mostrar, mas com grandes sonhos — e a certeza de que era construindo, um dia de cada vez, que eu me tornaria o desenvolvedor dos projetos que viriam.',
     url: 'https://v2.italosergio.com.br',
   },
   {
     nome: 'v3 · Mobilidade',
-    texto: 'A fase dos projetos de mobilidade e transporte.',
+    fase: 'Aprendizado e escala',
+    texto: 'A fase do aprendizado em ritmo acelerado: projetos reais, em produção, impactando milhares de pessoas que usavam o meu trabalho todos os dias. Foi aqui que a técnica virou responsabilidade.',
     url: 'https://v3.italosergio.com.br',
   },
   {
     nome: 'v4 · Turismo',
-    texto: 'Tecnologia para turismo, com o EloTuri em destaque.',
+    fase: 'Negócio próprio',
+    texto: 'O começo da minha empresa. Decidi migrar de área em busca de novos desafios: levar tecnologia a um público que ainda não tinha acesso a ela — pousadas, agências e negócios locais que merecem as mesmas ferramentas das grandes empresas.',
     url: 'https://v4.italosergio.com.br',
   },
   {
     nome: 'v5 · Geral',
-    texto: 'A versão atual, no domínio principal: a visão completa — experiência em várias áreas e o que estou construindo agora.',
+    fase: 'Hoje',
+    texto: 'A versão atual, no domínio principal: a visão completa da trajetória — experiência em várias áreas, um produto próprio e o que estou construindo agora, com a mesma vontade do primeiro portfólio.',
     url: '#topo',
     atual: true,
   },
@@ -602,17 +606,74 @@ export default function App() {
             </div>
 
             <Reveal>
-              <div className="ia-faixa">
-                <div>
-                  <h3>{totalSistemasIA} sistemas de IA no catálogo</h3>
+              <div className="ia-secao">
+                <p className="eyebrow ia-eyebrow">Sistemas de inteligência artificial</p>
+                <h3>
+                  {totalSistemasIA} sistemas de IA para o seu negócio
+                  <span className="ia-destaque"> crescer com estrutura</span>
+                </h3>
+                <div className="ia-textos">
                   <p>
-                    {categoriasSistemasIA.map((c) => c.titulo).join(' · ')}. Atendimento,
-                    vendas e organização com inteligência artificial aplicada ao negócio real.
+                    Negócio moderno não cresce só com mais esforço — cresce com estrutura.
+                    Enquanto a equipe está ocupada, alguém está chamando no WhatsApp, um lead
+                    está esfriando sem follow-up e uma cobrança está vencendo sem ninguém
+                    lembrar. Sistemas de IA assumem exatamente essas tarefas de rotina:
+                    repetitivas, urgentes e fáceis de esquecer.
+                  </p>
+                  <p>
+                    É assim que um negócio pequeno escala sem inchar: atende mais clientes com
+                    a mesma equipe, responde em segundos a qualquer hora, não perde venda por
+                    demora nem por esquecimento — e passa a enxergar a própria operação em
+                    dados, não em achismo. A tecnologia trabalha na rotina; você e sua equipe
+                    trabalham no crescimento.
                   </p>
                 </div>
-                <a className="btn btn-primario btn-grande" href={contato.whatsapp} target="_blank" rel="noreferrer">
-                  Pedir orçamento
-                </a>
+
+                <div className="ia-beneficios">
+                  <div>
+                    <strong>Atendimento que não dorme</strong>
+                    <span>Resposta na hora, de madrugada, no domingo e no feriado.</span>
+                  </div>
+                  <div>
+                    <strong>Escala sem inchar a equipe</strong>
+                    <span>Mais clientes atendidos sem contratar na mesma proporção.</span>
+                  </div>
+                  <div>
+                    <strong>Rotina no automático</strong>
+                    <span>Agendamento, cobrança, follow-up e organização sem retrabalho.</span>
+                  </div>
+                  <div>
+                    <strong>Decisão com dados</strong>
+                    <span>Dashboard e relatórios mostrando onde o negócio ganha e onde vaza.</span>
+                  </div>
+                </div>
+
+                <div className="ia-categorias">
+                  {categoriasSistemasIA.map((categoria) => (
+                    <article key={categoria.id} className="ia-categoria">
+                      <h4>
+                        {categoria.titulo}
+                        <span>{categoria.sistemas.length} sistemas</span>
+                      </h4>
+                      <p>{categoria.descricao}</p>
+                      <ul>
+                        {categoria.sistemas.map((sistema) => (
+                          <li key={sistema.nome}>{sistema.nome}</li>
+                        ))}
+                      </ul>
+                    </article>
+                  ))}
+                </div>
+
+                <div className="ia-cta">
+                  <p>
+                    Não sabe por onde começar? A gente olha para a sua operação e identifica
+                    onde a IA devolve tempo e dinheiro primeiro — sem compromisso.
+                  </p>
+                  <a className="btn btn-primario btn-grande" href={contato.whatsapp} target="_blank" rel="noreferrer">
+                    Conversar sobre meu negócio
+                  </a>
+                </div>
               </div>
             </Reveal>
           </div>
@@ -641,6 +702,7 @@ export default function App() {
                       ? { target: '_blank', rel: 'noreferrer' }
                       : {})}
                   >
+                    <span className="versao-fase">{versao.fase}</span>
                     <h3>{versao.nome}</h3>
                     <p>{versao.texto}</p>
                     <span className="link-seta">{versao.atual ? 'Você está aqui' : 'Visitar →'}</span>
@@ -715,14 +777,34 @@ export default function App() {
             <Reveal>
               <p className="eyebrow">Contato</p>
               <h2>
-                Tem um projeto em mente?
+                Qual parte do seu negócio
                 <br />
-                <span className="destaque">Vamos construir.</span>
+                <span className="destaque">precisa de tecnologia hoje?</span>
               </h2>
               <p className="lead">
-                Site, sistema, plataforma ou automação — me conta como seu negócio vende hoje e
-                eu mostro o que faz sentido primeiro, sem compromisso.
+                Pense em como a sua empresa pode evoluir — e trabalhar mais leve — depois de
+                implementar a tecnologia certa: atendimento que não para, processos
+                organizados e tempo de volta para você cuidar do que realmente importa. Me
+                conta onde o seu negócio trava hoje e a gente conversa sobre qual área merece
+                essa implementação primeiro, sem compromisso.
               </p>
+              <div className="contato-dores">
+                {[
+                  'Perco cliente por demora no WhatsApp',
+                  'Tudo no negócio depende de mim',
+                  'Quero vender mais sem aumentar a equipe',
+                ].map((dor) => (
+                  <a
+                    key={dor}
+                    className="chip contato-dor"
+                    href={`${contato.whatsapp}?text=${encodeURIComponent(`Olá, Ítalo! ${dor}. Pode me ajudar?`)}`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    “{dor}”
+                  </a>
+                ))}
+              </div>
               <div className="contato-botoes">
                 <a className="btn btn-primario btn-grande" href={contato.whatsapp} target="_blank" rel="noreferrer">
                   WhatsApp {contato.whatsappNumero}
