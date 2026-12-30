@@ -46,17 +46,18 @@ export const projetos: Projeto[] = [
     imagem: '/images/capa-o-jacare-pub-hero.webp',
     tags: ['Restaurante', 'Beira Rio'],
   },
+
   {
-    nome: 'Mesa de Areia',
+    nome: 'Home Duna',
     categoria: 'conceito',
     rotulo: 'Conceito fictício',
-    lancamento: '19/12/2026',
-    descricao: 'Restaurante fictício de cozinha regional nos Lençóis, com cardápio, galeria e reserva pelo WhatsApp.',
-    url: 'https://mesa-de-areia.vercel.app',
-    github: 'https://github.com/italosergio/mesa-de-areia',
-    imagem: '/images/capa-mesa-de-areia-hero.webp',
-    tags: ['Restaurante', 'Cozinha regional'],
+    lancamento: '20/12/2026',
+    descricao: 'Pousada fictícia cinematográfica nos Lençóis — estudo de site profissional com hero imersivo e reserva guiada.',
+    url: 'https://home-duna.vercel.app',
+    imagem: '/images/capa-home-duna-hero.webp',
+    tags: ['Hospedagem', 'Cinematográfico'],
   },
+
   {
     nome: 'Vibe Trip Dakar',
     categoria: 'cliente',
@@ -68,93 +69,7 @@ export const projetos: Projeto[] = [
     imagem: '/images/capa-vibe-trip-dakar-hero.webp',
     tags: ['Passeios', 'Quadriciclos'],
   },
-  {
-    nome: 'Areia Serena Viagens',
-    categoria: 'conceito',
-    rotulo: 'Conceito fictício',
-    lancamento: '20/12/2026',
-    descricao: 'Agência fictícia dos Lençóis com seis roteiros e montador de roteiro interativo que envia a sugestão ao WhatsApp.',
-    url: 'https://areia-serena-viagens.vercel.app',
-    github: 'https://github.com/italosergio/areia-serena-viagens',
-    imagem: '/images/capa-areia-serena-hero.webp',
-    tags: ['Agência', 'Roteiros'],
-  },
-  {
-    nome: 'Home Duna',
-    categoria: 'conceito',
-    rotulo: 'Conceito fictício',
-    lancamento: '20/12/2026',
-    descricao: 'Pousada fictícia cinematográfica nos Lençóis — estudo de site profissional com hero imersivo e reserva guiada.',
-    url: 'https://home-duna.vercel.app',
-    imagem: '/images/capa-home-duna-hero.webp',
-    tags: ['Hospedagem', 'Cinematográfico'],
-  },
-  {
-    nome: 'Rumo das Lagoas Transfers',
-    categoria: 'conceito',
-    rotulo: 'Conceito fictício',
-    lancamento: '21/12/2026',
-    descricao: 'Empresa fictícia de transfers nos Lençóis, com rotas, frota e cotação rápida pelo WhatsApp.',
-    url: 'https://rumo-das-lagoas-transfers.vercel.app',
-    github: 'https://github.com/italosergio/rumo-das-lagoas-transfers',
-    imagem: '/images/capa-rumo-das-lagoas-hero.webp',
-    tags: ['Transfers', 'Cotação online'],
-  },
-  {
-    nome: 'Danceliz Adventure',
-    categoria: 'cliente',
-    rotulo: 'Prospecção · empresa real',
-    lancamento: '21/12/2026',
-    descricao: 'Site para agência de turismo de Barreirinhas com passeios nos Lençóis, logo real da empresa e reserva direta pelo WhatsApp.',
-    url: 'https://danceliz-adventure.vercel.app',
-    github: 'https://github.com/italosergio/danceliz-adventure',
-    imagem: '/images/capa-danceliz-hero.webp',
-    tags: ['Agência', 'Passeios'],
-  },
-  {
-    nome: 'Pousada Lins',
-    categoria: 'cliente',
-    rotulo: 'Prospecção · empresa real',
-    lancamento: '21/12/2026',
-    descricao: 'Site para pousada tradicional no centro de Barreirinhas, com logo e fotos reais, imagens em alta definição e reserva direta pelo WhatsApp.',
-    url: 'https://pousada-lins.vercel.app',
-    github: 'https://github.com/italosergio/pousada-lins',
-    imagem: '/images/capa-pousada-lins-hero.webp',
-    tags: ['Hospedagem', 'Barreirinhas'],
-  },
-  {
-    nome: 'Lins Eco Lençóis',
-    categoria: 'cliente',
-    rotulo: 'Prospecção · empresa real',
-    lancamento: '21/12/2026',
-    descricao: 'Site para a agência de passeios e transfers do grupo da Pousada Lins, com logo real, passeios nos Lençóis e reserva direta pelo WhatsApp.',
-    url: 'https://lins-eco-lencois.vercel.app',
-    github: 'https://github.com/italosergio/lins-eco-lencois',
-    imagem: '/images/capa-lins-eco-lencois-hero.webp',
-    tags: ['Agência', 'Passeios e transfers'],
-  },
-  {
-    nome: 'Pousada Chico Santos',
-    categoria: 'cliente',
-    rotulo: 'Prospecção · empresa real',
-    lancamento: '21/12/2026',
-    descricao: 'Site para pousada familiar no bairro Cruzeiro, em Barreirinhas, com fotos reais da fachada e dos quartos e reserva direta pelo WhatsApp.',
-    url: 'https://pousada-chico-santos.vercel.app',
-    github: 'https://github.com/italosergio/pousada-chico-santos',
-    imagem: '/images/capa-pousada-chico-santos-hero.webp',
-    tags: ['Hospedagem', 'Barreirinhas'],
-  },
-  {
-    nome: 'Bendita Pizzaria',
-    categoria: 'cliente',
-    rotulo: 'Prospecção · empresa real',
-    lancamento: '22/12/2026',
-    descricao: 'Site para pizzaria com delivery em Barreirinhas, com sabores da casa, galeria com zoom e pedido direto pelo WhatsApp.',
-    url: 'https://bendita-pizzaria.vercel.app',
-    github: 'https://github.com/italosergio/bendita-pizzaria',
-    imagem: '/images/capa-bendita-pizzaria-hero.webp',
-    tags: ['Restaurante', 'Delivery'],
-  },
+
   {
     nome: 'Bendita Sorveteria & Açaiteria',
     categoria: 'cliente',
@@ -166,6 +81,103 @@ export const projetos: Projeto[] = [
     imagem: '/images/capa-bendita-sorveteria-hero.webp',
     tags: ['Sorveteria', 'Açaí'],
   },
+
+  {
+    nome: 'Mesa de Areia',
+    categoria: 'conceito',
+    rotulo: 'Conceito fictício',
+    lancamento: '19/12/2026',
+    descricao: 'Restaurante fictício de cozinha regional nos Lençóis, com cardápio, galeria e reserva pelo WhatsApp.',
+    url: 'https://mesa-de-areia.vercel.app',
+    github: 'https://github.com/italosergio/mesa-de-areia',
+    imagem: '/images/capa-mesa-de-areia-hero.webp',
+    tags: ['Restaurante', 'Cozinha regional'],
+  },
+
+  {
+    nome: 'Bendita Pizzaria',
+    categoria: 'cliente',
+    rotulo: 'Prospecção · empresa real',
+    lancamento: '22/12/2026',
+    descricao: 'Site para pizzaria com delivery em Barreirinhas, com sabores da casa, galeria com zoom e pedido direto pelo WhatsApp.',
+    url: 'https://bendita-pizzaria.vercel.app',
+    github: 'https://github.com/italosergio/bendita-pizzaria',
+    imagem: '/images/capa-bendita-pizzaria-hero.webp',
+    tags: ['Restaurante', 'Delivery'],
+  },
+
+  {
+    nome: 'Pousada Chico Santos',
+    categoria: 'cliente',
+    rotulo: 'Prospecção · empresa real',
+    lancamento: '21/12/2026',
+    descricao: 'Site para pousada familiar no bairro Cruzeiro, em Barreirinhas, com fotos reais da fachada e dos quartos e reserva direta pelo WhatsApp.',
+    url: 'https://pousada-chico-santos.vercel.app',
+    github: 'https://github.com/italosergio/pousada-chico-santos',
+    imagem: '/images/capa-pousada-chico-santos-hero.webp',
+    tags: ['Hospedagem', 'Barreirinhas'],
+  },
+
+  {
+    nome: 'Pousada Lins',
+    categoria: 'cliente',
+    rotulo: 'Prospecção · empresa real',
+    lancamento: '21/12/2026',
+    descricao: 'Site para pousada tradicional no centro de Barreirinhas, com logo e fotos reais, imagens em alta definição e reserva direta pelo WhatsApp.',
+    url: 'https://pousada-lins.vercel.app',
+    github: 'https://github.com/italosergio/pousada-lins',
+    imagem: '/images/capa-pousada-lins-hero.webp',
+    tags: ['Hospedagem', 'Barreirinhas'],
+  },
+
+  {
+    nome: 'Lins Eco Lençóis',
+    categoria: 'cliente',
+    rotulo: 'Prospecção · empresa real',
+    lancamento: '21/12/2026',
+    descricao: 'Site para a agência de passeios e transfers do grupo da Pousada Lins, com logo real, passeios nos Lençóis e reserva direta pelo WhatsApp.',
+    url: 'https://lins-eco-lencois.vercel.app',
+    github: 'https://github.com/italosergio/lins-eco-lencois',
+    imagem: '/images/capa-lins-eco-lencois-hero.webp',
+    tags: ['Agência', 'Passeios e transfers'],
+  },
+
+  {
+    nome: 'Danceliz Adventure',
+    categoria: 'cliente',
+    rotulo: 'Prospecção · empresa real',
+    lancamento: '21/12/2026',
+    descricao: 'Site para agência de turismo de Barreirinhas com passeios nos Lençóis, logo real da empresa e reserva direta pelo WhatsApp.',
+    url: 'https://danceliz-adventure.vercel.app',
+    github: 'https://github.com/italosergio/danceliz-adventure',
+    imagem: '/images/capa-danceliz-hero.webp',
+    tags: ['Agência', 'Passeios'],
+  },
+
+  {
+    nome: 'Rumo das Lagoas Transfers',
+    categoria: 'conceito',
+    rotulo: 'Conceito fictício',
+    lancamento: '21/12/2026',
+    descricao: 'Empresa fictícia de transfers nos Lençóis, com rotas, frota e cotação rápida pelo WhatsApp.',
+    url: 'https://rumo-das-lagoas-transfers.vercel.app',
+    github: 'https://github.com/italosergio/rumo-das-lagoas-transfers',
+    imagem: '/images/capa-rumo-das-lagoas-hero.webp',
+    tags: ['Transfers', 'Cotação online'],
+  },
+
+  {
+    nome: 'Areia Serena Viagens',
+    categoria: 'conceito',
+    rotulo: 'Conceito fictício',
+    lancamento: '20/12/2026',
+    descricao: 'Agência fictícia dos Lençóis com seis roteiros e montador de roteiro interativo que envia a sugestão ao WhatsApp.',
+    url: 'https://areia-serena-viagens.vercel.app',
+    github: 'https://github.com/italosergio/areia-serena-viagens',
+    imagem: '/images/capa-areia-serena-hero.webp',
+    tags: ['Agência', 'Roteiros'],
+  },
+
   {
     nome: 'Brasa do Preguiças',
     categoria: 'conceito',
@@ -177,6 +189,7 @@ export const projetos: Projeto[] = [
     imagem: '/images/capa-brasa-do-preguicas-hero.webp',
     tags: ['Restaurante', 'Duas versões'],
   },
+
   {
     nome: 'Vento de Areia',
     categoria: 'conceito',
@@ -188,6 +201,7 @@ export const projetos: Projeto[] = [
     imagem: '/images/capa-vento-de-areia-hero.webp',
     tags: ['Agência', 'Travessia a pé'],
   },
+
   {
     nome: 'Maré de Areia Passeios',
     categoria: 'conceito',
@@ -199,6 +213,7 @@ export const projetos: Projeto[] = [
     imagem: '/images/capa-mare-de-areia-passeios-hero.webp',
     tags: ['Passeios', 'Lençóis Maranhenses'],
   },
+
   {
     nome: 'Buriti Alto Viagens',
     categoria: 'conceito',
@@ -210,6 +225,7 @@ export const projetos: Projeto[] = [
     imagem: '/images/capa-buriti-alto-viagens-hero.webp',
     tags: ['Agência', 'Mapa de rota'],
   },
+
   {
     nome: 'Cais 47 Turismo',
     categoria: 'conceito',
@@ -221,6 +237,7 @@ export const projetos: Projeto[] = [
     imagem: '/images/capa-cais-47-turismo-hero.webp',
     tags: ['Agência', 'Painel de embarque'],
   },
+
   {
     nome: 'Porto das Redes Viagens',
     categoria: 'conceito',
@@ -232,6 +249,7 @@ export const projetos: Projeto[] = [
     imagem: '/images/capa-porto-das-redes-viagens-hero.webp',
     tags: ['Agência', 'Pacotes'],
   },
+
   {
     nome: 'Farol do Tucum Transfers',
     categoria: 'conceito',
@@ -243,6 +261,7 @@ export const projetos: Projeto[] = [
     imagem: '/images/capa-farol-do-tucum-transfers-hero.webp',
     tags: ['Transfers', 'Cotação online'],
   },
+
   {
     nome: 'Cafofo do Beto',
     categoria: 'cliente',
@@ -254,6 +273,7 @@ export const projetos: Projeto[] = [
     imagem: '/images/capa-cafofo-do-beto-hero.webp',
     tags: ['Casa por temporada', 'Barreirinhas'],
   },
+
   {
     nome: 'MAUMA Turismo',
     categoria: 'cliente',
@@ -265,6 +285,7 @@ export const projetos: Projeto[] = [
     imagem: '/images/capa-mauma-turismo-hero.webp',
     tags: ['Agência', 'Turismo'],
   },
+
   {
     nome: 'Panela de Carnaúba',
     categoria: 'conceito',
@@ -276,6 +297,7 @@ export const projetos: Projeto[] = [
     imagem: '/images/capa-panela-de-carnauba-hero.webp',
     tags: ['Restaurante', 'Cozinha maranhense'],
   },
+
   {
     nome: 'Alpha Tour',
     categoria: 'cliente',
@@ -287,6 +309,7 @@ export const projetos: Projeto[] = [
     imagem: '/images/capa-alpha-tour-hero.webp',
     tags: ['Agência', 'Passeios'],
   },
+
   {
     nome: 'Paralelo Dois',
     categoria: 'conceito',
@@ -298,6 +321,7 @@ export const projetos: Projeto[] = [
     imagem: '/images/capa-paralelo-dois-hero.webp',
     tags: ['Passeios', 'Mapa interativo'],
   },
+
   {
     nome: 'Terceira Margem Viagens',
     categoria: 'conceito',
@@ -309,6 +333,7 @@ export const projetos: Projeto[] = [
     imagem: '/images/capa-terceira-margem-viagens-hero.webp',
     tags: ['Agência', 'Roteiros sob medida'],
   },
+
   {
     nome: 'Porta de Vidro Transfers',
     categoria: 'conceito',
@@ -320,6 +345,7 @@ export const projetos: Projeto[] = [
     imagem: '/images/capa-porta-de-vidro-transfers-hero.webp',
     tags: ['Transfers', 'Rolagem horizontal'],
   },
+
   {
     nome: 'Céu de Zinco',
     categoria: 'conceito',
@@ -331,6 +357,7 @@ export const projetos: Projeto[] = [
     imagem: '/images/capa-ceu-de-zinco-hero.webp',
     tags: ['Restaurante', 'Caderno de receitas'],
   },
+
   {
     nome: 'Bota Molhada',
     categoria: 'conceito',
@@ -342,6 +369,7 @@ export const projetos: Projeto[] = [
     imagem: '/images/capa-bota-molhada-hero.webp',
     tags: ['Passeios', 'Scrollytelling'],
   },
+
   {
     nome: 'Oficina de Rotas',
     categoria: 'conceito',
@@ -353,6 +381,7 @@ export const projetos: Projeto[] = [
     imagem: '/images/capa-oficina-de-rotas-hero.webp',
     tags: ['Agência', 'Brutalista'],
   },
+
   {
     nome: 'Linha Direta Transfers',
     categoria: 'conceito',
@@ -364,6 +393,7 @@ export const projetos: Projeto[] = [
     imagem: '/images/capa-linha-direta-transfers-hero.webp',
     tags: ['Transfers', 'Terminal noturno'],
   },
+
   {
     nome: 'Doze Lugares',
     categoria: 'conceito',
@@ -375,6 +405,7 @@ export const projetos: Projeto[] = [
     imagem: '/images/capa-doze-lugares-hero.webp',
     tags: ['Restaurante', 'Degustação'],
   },
+
   {
     nome: 'Três Turnos',
     categoria: 'conceito',
@@ -386,6 +417,7 @@ export const projetos: Projeto[] = [
     imagem: '/images/capa-tres-turnos-hero.webp',
     tags: ['Passeios', 'Guia vintage'],
   },
+
   {
     nome: 'Varanda Aberta Viagens',
     categoria: 'conceito',
@@ -397,6 +429,7 @@ export const projetos: Projeto[] = [
     imagem: '/images/capa-varanda-aberta-viagens-hero.webp',
     tags: ['Agência', 'Fichário'],
   },
+
   {
     nome: 'Chama o Carro Transfers',
     categoria: 'conceito',
@@ -408,6 +441,7 @@ export const projetos: Projeto[] = [
     imagem: '/images/capa-chama-o-carro-transfers-hero.webp',
     tags: ['Transfers', 'App de mobilidade'],
   },
+
   {
     nome: 'Créditos Finais',
     categoria: 'conceito',
@@ -419,6 +453,7 @@ export const projetos: Projeto[] = [
     imagem: '/images/capa-creditos-finais-hero.webp',
     tags: ['Restaurante', 'Cartaz noir'],
   },
+
   {
     nome: 'Saldo do Dia',
     categoria: 'conceito',
@@ -430,6 +465,7 @@ export const projetos: Projeto[] = [
     imagem: '/images/capa-saldo-do-dia-hero.webp',
     tags: ['Passeios', 'Extrato em bobina'],
   },
+
   {
     nome: 'Pousada Cactus',
     categoria: 'cliente',
@@ -441,6 +477,7 @@ export const projetos: Projeto[] = [
     imagem: '/images/capa-pousada-cactus-hero.webp',
     tags: ['Hospedagem', 'Pousada'],
   },
+
   {
     nome: 'Hostel Em Boas Mãos',
     categoria: 'cliente',
@@ -452,6 +489,7 @@ export const projetos: Projeto[] = [
     imagem: '/images/capa-hostel-em-boas-maos-hero.webp',
     tags: ['Hospedagem', 'Hostel'],
   },
+
   {
     nome: 'Jacy Navegantes',
     categoria: 'cliente',
@@ -463,6 +501,7 @@ export const projetos: Projeto[] = [
     imagem: '/images/capa-jacy-navegantes-hero.webp',
     tags: ['Loja', 'Catálogo artesanal'],
   },
+
   {
     nome: 'Sol Poente Turismo',
     categoria: 'cliente',
@@ -474,4 +513,5 @@ export const projetos: Projeto[] = [
     imagem: '/images/capa-sol-poente-turismo-hero.webp',
     tags: ['Passeios', 'Guia local'],
   },
+
 ];
