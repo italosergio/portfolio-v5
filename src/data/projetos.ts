@@ -29,7 +29,7 @@ export const produtoPrincipal = {
   slogan: 'Agências e hospedagens conectadas pelo mesmo elo',
   descricao:
     'Plataforma B2B de turismo de Barreirinhas e dos Lençóis Maranhenses: hospedagens atualizam a disponibilidade em tempo real, agências consultam e filtram, e o contato acontece direto pelo WhatsApp.',
-  url: 'https://eloturi.vercel.app',
+  url: 'https://eloturi.com.br',
   imagem: '/images/eloturi-logo-transparente.webp',
   tags: ['Plataforma B2B', 'Disponibilidade em tempo real', 'Barreirinhas · Lençóis'],
 };
