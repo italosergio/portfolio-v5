@@ -88,7 +88,7 @@ const agora = [
     rotulo: 'Frente comercial',
     titulo: 'Sites para negócios locais',
     texto:
-      'Sites completos para pousadas, agências, restaurantes, lojas e serviços — com identidade real da marca, fotos, catálogo e reserva ou pedido direto pelo WhatsApp. Um projeto novo publicado atrás do outro.',
+      'Sites completos para empresas de diferentes nichos — lojas, serviços, saúde, alimentação, turismo e mais — com identidade real da marca, fotos, catálogo e contato direto pelo WhatsApp.',
     link: '/projetos',
     linkTexto: 'Ver os projetos',
   },
@@ -111,7 +111,7 @@ const areas = [
   {
     titulo: 'Sites que convertem',
     texto:
-      'Sites rápidos e com identidade própria, desenhados para transformar visita em conversa: reserva, pedido e orçamento pelo WhatsApp.',
+      'Sites rápidos e com identidade própria, desenhados para transformar visita em conversa: pedido, agendamento e orçamento pelo WhatsApp.',
     provas: [`${totalProjetos} projetos publicados`, 'Empresas reais e conceitos', 'Mobile primeiro'],
   },
   {
@@ -129,7 +129,7 @@ const areas = [
   {
     titulo: 'Turismo e hospitalidade',
     texto:
-      'Pousadas, hostels, agências de passeios e restaurantes: a área onde meu trabalho de hoje está concentrado e onde o EloTuri nasceu.',
+      'Hospedagens, agências e restaurantes: uma das áreas onde atuo hoje e onde o EloTuri nasceu — sem limitar o trabalho a um nicho só.',
     provas: ['Hospedagens', 'Agências', 'Restaurantes'],
   },
   {
@@ -189,7 +189,7 @@ const stack: Array<{ grupo: string; itens: Array<[string, 1 | 2 | 3]> }> = [
 ];
 
 const resultadosServicos = [
-  'Reserva direta no WhatsApp',
+  'Contato direto no WhatsApp',
   'Produto que evolui com o negócio',
   'Link profissional para compartilhar',
   'Operação sem retrabalho',
@@ -1051,7 +1051,7 @@ function PaginaProjetos() {
                 type="search"
                 value={busca}
                 onChange={(evento) => setBusca(evento.target.value)}
-                placeholder="Nome, tipo ou data — ex.: pousada, transfers, 28/12/2026"
+                placeholder="Nome, tipo ou data — ex.: loja, restaurante, 28/12/2026"
                 aria-label="Buscar projeto por nome, tipo ou data"
               />
             </label>

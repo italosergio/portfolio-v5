@@ -19,44 +19,44 @@ export interface CategoriaSistemasIA {
 
 export const servicosPrincipais: Servico[] = [
   {
-    nome: 'Sites para turismo',
+    nome: 'Sites profissionais',
     descricao:
-      'Sites profissionais e rápidos para apresentar seu negócio, seus passeios, quartos ou cardápio — com botão direto para reserva.',
+      'Sites profissionais e rápidos para qualquer negócio apresentar produtos, serviços e diferenciais — com contato direto pelo WhatsApp.',
   },
   {
     nome: 'Plataformas e produtos digitais',
     descricao:
-      'Produtos como o EloTuri: disponibilidade em tempo real, busca com filtros e contato direto entre empresas do setor.',
+      'Produtos digitais sob medida, como o EloTuri: dados em tempo real, busca com filtros, painéis e contato direto entre empresas e clientes.',
   },
   {
     nome: 'Presença digital completa',
     descricao:
-      'Agências, pousadas, restaurantes e passeios com link profissional para a bio do Instagram e para parceiros.',
+      'Sua empresa com presença completa na internet: site, link profissional para a bio do Instagram e material para parceiros e clientes.',
   },
   {
     nome: 'Automação e organização',
     descricao:
-      'Fluxos que organizam a operação: pedidos e reservas chegando estruturados no WhatsApp, sem retrabalho.',
+      'Fluxos que organizam a operação: pedidos, agendamentos e solicitações chegando estruturados no WhatsApp, sem retrabalho.',
   },
   {
     nome: 'Social media',
     descricao:
-      'É cuidar das redes sociais do seu negócio por você: planejar o que postar, criar as artes e os textos e manter o Instagram sempre ativo, para o cliente lembrar de você e confiar antes de reservar.',
+      'É cuidar das redes sociais do seu negócio por você: planejar o que postar, criar as artes e os textos e manter o Instagram sempre ativo, para o cliente lembrar de você e confiar antes de comprar.',
   },
   {
     nome: 'Sistemas de gerenciamento (CMS)',
     descricao:
-      'É um painel simples para você mesmo atualizar seu site sem precisar de programador: trocar fotos, preços, cardápio, quartos e textos em poucos cliques, direto do celular ou do computador.',
+      'É um painel simples para você mesmo atualizar seu site sem precisar de programador: trocar fotos, preços, produtos, serviços e textos em poucos cliques, direto do celular ou do computador.',
   },
   {
     nome: 'Agente de WhatsApp',
     descricao:
-      'É um atendente virtual inteligente no seu WhatsApp: responde clientes na hora, tira dúvidas, mostra passeios, quartos e cardápio e já deixa a reserva encaminhada — mesmo fora do horário comercial.',
+      'É um atendente virtual inteligente no seu WhatsApp: responde clientes na hora, tira dúvidas, mostra produtos e serviços e já deixa o pedido ou agendamento encaminhado — mesmo fora do horário comercial.',
   },
   {
     nome: 'Tráfego pago',
     descricao:
-      'É anunciar na internet pagando para aparecer para as pessoas certas: seu passeio, pousada ou restaurante mostrado no Instagram e no Google para quem está procurando viajar, trazendo clientes novos direto pro seu WhatsApp.',
+      'É anunciar na internet pagando para aparecer para as pessoas certas: seu negócio mostrado no Instagram e no Google para quem está procurando o que você vende, trazendo clientes novos direto pro seu WhatsApp.',
   },
 ];
 
@@ -65,11 +65,11 @@ export const categoriasSistemasIA: CategoriaSistemasIA[] = [
   {
     id: 'atendimento',
     titulo: 'Atendimento e vendas no WhatsApp',
-    descricao: 'Para não perder cliente por demora na resposta — a IA atende, agenda e encaminha a reserva.',
+    descricao: 'Para não perder cliente por demora na resposta — a IA atende, agenda e encaminha o pedido.',
     sistemas: [
       {
         nome: 'Atendimento automático no WhatsApp',
-        descricao: 'A IA responde quem chama a qualquer hora, tira as primeiras dúvidas e já encaminha para a reserva.',
+        descricao: 'A IA responde quem chama a qualquer hora, tira as primeiras dúvidas e já encaminha o pedido.',
         turismo: 'Pousada ou agência respondendo o turista que chama de madrugada, sem perder a reserva.',
       },
       {
@@ -131,7 +131,7 @@ export const categoriasSistemasIA: CategoriaSistemasIA[] = [
       },
       {
         nome: 'Recuperação de carrinho abandonado',
-        descricao: 'Contata automaticamente quem começou uma compra ou reserva e não finalizou.',
+        descricao: 'Contata automaticamente quem começou uma compra ou agendamento e não finalizou.',
         turismo: 'Chamar de volta quem começou a reservar quarto ou passeio e parou no meio.',
       },
       {
